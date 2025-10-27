@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Lidar com o Autismo: Guia por Nível de Suporte</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Menu Hamburguer */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: auto;
+            z-index: 1000;
+            position: relative;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        .hamburger-menu:hover span {
+            background: #2575fc;
+            box-shadow: 0 0 8px rgba(37, 117, 252, 0.5);
+        }
+        
+        /* Menu mobile */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -50%;
+            width: 30%;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+        }
+        
+        .mobile-menu.show {
+            display: block;
+            right: 0;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mobile-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .mobile-menu a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 117, 252, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .mobile-menu a:hover:before {
+            left: 100%;
+        }
+        
+        .mobile-menu a:hover {
+            color: #2575fc;
+            background-color: rgba(37, 117, 252, 0.08);
+            border: 1px solid rgba(37, 117, 252, 0.2);
+        }
+        
+        .mobile-menu a.active {
+            color: #2575fc;
+            background-color: rgba(37, 117, 252, 0.1);
+            font-weight: 600;
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 15px;
+            text-align: center;
+        }
+        
+        /* Overlay quando menu está aberto */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+        
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* CONTEÚDO DO GUIA SOBRE AUTISMO */
+        .content-guia {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+        
+        .guia-header {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .guia-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2575fc;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .principios {
+            background: linear-gradient(to right, #e8f4f8, #d1e7f4);
+        }
+        
+        .nivel {
+            border-left: 5px solid;
+            padding-left: 25px;
+        }
+        
+        .leve {
+            border-color: #4cb5ae;
+        }
+        
+        .moderado {
+            border-color: #ff9d00;
+        }
+        
+        .extremo {
+            border-color: #166088;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+        
+        .destaque {
+            background: linear-gradient(135deg, #fff4e5 0%, #ffe8cc 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 4px solid #ff9d00;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .lembrete {
+            background: linear-gradient(135deg, #e6f7ff 0%, #cce5ff 100%);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lembrete h2 {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 117, 252, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .guia-header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .mobile-menu {
+                width: 85%;
+                right: -85%;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Menu -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <h1>Auotismo: Um Guia de Apoio com Respeito</h1>
+                </div>
+                
+                <button class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="Educação.Física.html">Educação Física</a></li>
+          <li><a href="Língua.portuguesa.html">Língua portuguesa</a></li>
+          <li><a href="Matemática.html">Matemática</a></li>
+          <li><a href="Charadas.hmtl">Charadas</a></li>
+    </div>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Conteúdo do Guia sobre Autismo -->
+    <div class="content-guia">
+        <div class="guia-header">
+            <h1>COMO LIDAR COM O AUTISMO: GUIA POR NÍVEL DE SUPORTE</h1>
+            <p class="subtitle">É crucial entender que o autismo é um espectro. Isso significa que cada pessoa é única, com seus próprios talentos, desafios e necessidades.</p>
+        </div>
+        
+        <div class="content">
+            <div class="section principios">
+                <h2 class="section-title">📌 PRINCÍPIOS GERAIS (Aplicáveis a Todos os Níveis)</h2>
+                <ul>
+                    <li><strong>Respeito e Dignidade:</strong> A pessoa autista vem em primeiro lugar. Trate-a com respeito e valorize sua individualidade.</li>
+                    <li><strong>Paciência e Empatia:</strong> O processamento de informações e a interação social podem ser diferentes. Seja paciente.</li>
+                    <li><strong>Comunicação Clara:</strong> Use linguagem direta, evite sarcasmo ou duplo sentido quando necessário.</li>
+                    <li><strong>Estrutura e Rotina:</strong> Ambientes previsíveis e rotinas visuais reduzem a ansiedade e oferecem segurança.</li>
+                    <li><strong>Celebre as Forças:</strong> Foque no que a pessoa faz bem e incentive seus interesses especiais.</li>
+                </ul>
+            </div>
+            
+            <div class="destaque">
+                <p>A terminologia moderna classifica o suporte necessário como <strong>Leve</strong>, <strong>Moderado</strong> e <strong>Substancial/Extremo</strong>.</p>
+            </div>
+            
+            <div class="section nivel leve">
+                <h2 class="section-title">1. AUTISMO COM NECESSIDADE DE SUPORTE LEVE</h2>
+                <p><em>(Antigamente conhecido como "alto funcionamento" ou Síndrome de Asperger)</em></p>
+                
+                <h3>Características Principais:</h3>
+                <ul>
+                    <li>Dificuldades perceptíveis em comunicação social (iniciar/conversas, entender pistas não verbais).</li>
+                    <li>Interesses restritos e intensos.</li>
+                    <li>Pode ter dificuldade com mudanças de rotina.</li>
+                    <li>Geralmente tem linguagem verbal fluente, mas pode ser muito literal.</li>
+                    <li>Maior probabilidade de ansiedade e depressão devido ao esforço constante para "se encaixar" (mascaramento).</li>
+                </ul>
+                
+                <h3>Como Oferecer Suporte:</h3>
+                <ul>
+                    <li><strong>Habilidades Sociais:</strong> Ofereça grupos de treinamento de habilidades sociais ou coaching.</li>
+                    <li><strong>Terapia:</strong> Psicoterapia (TCC - Terapia Cognitivo-Comportamental) é muito eficaz para lidar com ansiedade e regulação emocional.</li>
+                    <li><strong>Apoio Educacional/Profissional:</strong> Em ambientes escolares ou de trabalho, adaptações como instruções por escrito, pausas sensoriais e um mentor podem fazer toda a diferença.</li>
+                    <li><strong>Validação:</strong> Valide seus sentimentos. Diga "eu entendo que isso é difícil para você" em vez de "não é grande coisa".</li>
+                    <li><strong>Antecipe Transições:</strong> Avise sobre mudanças na rotina com antecedência.</li>
+                </ul>
+            </div>
+            
+            <div class="section nivel moderado">
+                <h2 class="section-title">2. AUTISMO COM NECESSIDADE DE SUPORTE MODERADO</h2>
+                
+                <h3>Características Principais:</h3>
+                <ul>
+                    <li>Dificuldades de comunicação verbal e não verbal mais evidentes.</li>
+                    <li>Comportamentos repetitivos ou restritivos mais pronunciados.</li>
+                    <li>Necessita de apoio significativo para navegar situações sociais.</li>
+                    <li>Dificuldade em lidar com mudanças, que podem levar a crises de ansiedade ou meltdowns.</li>
+                    <li>Pode ter dificuldades de autonomia em algumas atividades da vida diária.</li>
+                </ul>
+                
+                <h3>Como Oferecer Suporte:</h3>
+                <ul>
+                    <li><strong>Comunicação Aumentativa e Alternativa (CAA):</strong> Introduza o uso de pictogramas, aplicativos de comunicação ou gestos para facilitar a expressão.</li>
+                    <li><strong>Terapias Especializadas:</strong> Terapia Ocupacional para integração sensorial e atividades de vida diária. Fonoaudiologia para comunicação.</li>
+                    <li><strong>Estrutura Visual:</strong> Use agendas visuais detalhadas, sequências de passos com imagens para tarefas (ex.: escovar os dentes).</li>
+                    <li><strong>Suporte Individualizado:</strong> Em escola, é essencial um acompanhante (cuidador ou estagiário) para facilitar a inclusão.</li>
+                    <li><strong>Ambiente Previsível:</strong> Minimize surpresas. Crie um espaço tranquilo e seguro para recarregar as energias.</li>
+                </ul>
+            </div>
+            
+            <div class="section nivel extremo">
+                <h2 class="section-title">3. AUTISMO COM NECESSIDADE DE SUPORTE SUBSTANCIAL/EXTREMO</h2>
+                
+                <h3>Características Principais:</h3>
+                <ul>
+                    <li>Dificuldades severas de comunicação verbal e não verbal. Muitos são não-verbais ou têm vocabulário muito limitado.</li>
+                    <li>Comportamentos repetitivos e restritivos muito marcantes.</li>
+                    <li>Grande dificuldade em lidar com o ambiente, que pode ser avassalador sensorialmente.</li>
+                    <li>Necessita de suporte constante e intenso em todas as áreas da vida (auto cuidado, segurança, saúde).</li>
+                    <li>Alto risco de comportamentos desafiadores (autoagressão, heteroagressão) como forma de comunicação de dor, desconforto ou frustração.</li>
+                </ul>
+                
+                <h3>Como Oferecer Suporte:</h3>
+                <ul>
+                    <li><strong>Comunicação é a Chave:</strong> Investigue intensivamente a CAA, mesmo para indivíduos não-verbais. Todo comportamento é comunicação.</li>
+                    <li><strong>Análise do Comportamento Aplicada (ABA):</strong> Equipes especializadas podem ajudar a desenvolver habilidades críticas e reduzir comportamentos perigosos.</li>
+                    <li><strong>Terapia Ocupacional Intensa:</strong> Foco profundo na regulação sensorial e no desenvolvimento de habilidades de vida.</li>
+                    <li><strong>Suporte 24/7:</strong> Necessidade de supervisão constante para garantir segurança e bem-estar.</li>
+                    <li><strong>Cuidador Primário:</strong> O cuidador (familiar ou profissional) precisa de enorme suporte, respiro e acesso a serviços de saúde.</li>
+                    <li><strong>Foco na Qualidade de Vida:</strong> A intervenção deve visar reduzir o sofrimento, aumentar a comunicação de necessidades básicas e promover momentos de alegria e paz.</li>
+                </ul>
+            </div>
+            
+            <div class="lembrete">
+                <h2>🎯 LEMBRETE FINAL:</h2>
+                <p>O objetivo universal é melhorar a qualidade de vida e a autonomia da pessoa autista, dentro de seu potencial único. O suporte deve ser sempre individualizado, respeitoso e focado em fortalecer pontos fracos. A família e os cuidadores também precisam de apoio para não se esgotarem.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Guia Informativo sobre Autismo - Todos os direitos reservados © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Controle do menu mobile
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        hamburgerMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('show');
+            menuOverlay.classList.toggle('show');
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            hamburgerMenu.classList.remove('active');
+            mobileMenu.classList.remove('show');
+            this.classList.remove('show');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                hamburgerMenu.classList.remove('active');
+                mobileMenu.classList.remove('show');
+                menuOverlay.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>

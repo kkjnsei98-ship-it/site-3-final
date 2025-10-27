@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Jogos da Cultura Popular - Atividade Acessível</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Menu Hamburguer */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: auto;
+            z-index: 1000;
+            position: relative;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        .hamburger-menu:hover span {
+            background: #2575fc;
+            box-shadow: 0 0 8px rgba(37, 117, 252, 0.5);
+        }
+        
+        /* Menu mobile */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -50%;
+            width: 30%;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+        }
+        
+        .mobile-menu.show {
+            display: block;
+            right: 0;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mobile-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .mobile-menu a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 117, 252, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .mobile-menu a:hover:before {
+            left: 100%;
+        }
+        
+        .mobile-menu a:hover {
+            color: #2575fc;
+            background-color: rgba(37, 117, 252, 0.08);
+            border: 1px solid rgba(37, 117, 252, 0.2);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Overlay quando menu está aberto */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+        
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* CONTEÚDO DO QUIZ JOGOS POPULARES */
+        .quiz-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .quiz-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2c3e50 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .quiz-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .quiz-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-content {
+            padding: 30px;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1e7f4 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .student-info input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .game {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .game:hover {
+            transform: translateY(-3px);
+        }
+        
+        .game-title {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #4CAF50;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .game-image {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .game-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 3px solid #fff;
+        }
+        
+        .image-label {
+            display: block;
+            text-align: center;
+            font-style: italic;
+            margin-top: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .questions {
+            margin-top: 30px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3498db;
+            position: relative;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        /* MARCAÇÃO DAS QUESTÕES */
+        .question-mark {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+            z-index: 2;
+        }
+        
+        .question-mark.answered {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+        }
+        
+        .question-mark.current {
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            box-shadow: 0 2px 8px rgba(37, 117, 252, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .options {
+            margin-top: 15px;
+            margin-left: 25px;
+        }
+        
+        .option-button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .option-button:hover {
+            background-color: #f0f8ff;
+            border-color: #2575fc;
+            transform: translateY(-2px);
+        }
+        
+        .option-button.selected {
+            background: linear-gradient(135deg, #e6f2ff 0%, #d4e7ff 100%);
+            border-color: #2575fc;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.2);
+        }
+        
+        .option-button.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option-button.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .feedback {
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .check-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            margin: 10px 0;
+        }
+        
+        .check-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .nav-button {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+            margin: 0 5px;
+        }
+        
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(108, 117, 125, 0.4);
+        }
+        
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-counter {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .score-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .final-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background-color: #f1f1f1;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 8px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-option:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .checkbox-option input[type="checkbox"] {
+            transform: scale(1.3);
+        }
+        
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .simple-answer {
+            background: linear-gradient(135deg, #fff8f8 0%, #fff0f0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .image-question {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-weight: bold;
+            color: #555;
+            padding-top: 20px;
+            border-top: 2px solid #4CAF50;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu {
+                width: 85%;
+                right: -85%;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .quiz-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .question-mark {
+                top: -8px;
+                right: -8px;
+                width: 25px;
+                height: 25px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Menu -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">Q</div>
+                    <h1>Quiz Educativo</h1>
+                </div>
+                
+                <button class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="Educação.Física.html">Educação Física</a></li>
+          <li><a href="Língua.portuguesa.html">Língua portuguesa</a></li>
+          <li><a href="Matemática.html">Matemática</a></li>
+          <li><a href="Charadas.html">Charadas</a></li>
+        </ul>
+    </div>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Conteúdo do Quiz -->
+    <div class="container">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h1>JOGOS DA CULTURA POPULAR</h1>
+                <p class="quiz-subtitle">Atividade Interativa de Educação Física</p>
+            </div>
+            
+            <div class="quiz-content">
+                <div class="student-info">
+                    <div>Estudante: <input type="text" id="student-name"></div>
+                    <div>Professor(a): <input type="text" id="teacher-name"></div>
+                    <div>Turma: <input type="text" id="class-group"></div>
+                </div>
+
+                <p>Os jogos populares fazem parte da cultura e são criados pelas pessoas ao longo do tempo, passando de geração para geração, muitas vezes através de histórias, lendas e canções. Vamos conhecer alguns deles.</p>
+
+                <div class="game">
+                    <h3 class="game-title">DANÇA DAS CADEIRAS</h3>
+                    <div class="game-image">
+                        <img src="https://ik.imagekit.io/ssw2gbbpr/hq720.jpg?updatedAt=1758070278586" alt="Ilustração da Dança das Cadeiras">
+                        <div class="image-label">Ilustração: Dança das Cadeiras</div>
+                    </div>
+                    <p>Nesse jogo, as pessoas dançam ao redor de cadeiras. Quando a música para, elas devem encontrar um assento vago. O jogo continua até que fique apenas um jogador e uma cadeira.</p>
+                </div>
+
+                <div class="game">
+                    <h3 class="game-title">ESCONDE-ESCONDE</h3>
+                    <div class="game-image">
+                        <img src="https://ik.imagekit.io/ssw2gbbpr/2c1634d831bb59868a5aa171d679440b.jpg?updatedAt=1758070540863" alt="Ilustração de Esconde-Esconde">
+                        <div class="image-label">Ilustração: Esconde-Esconde</div>
+                    </div>
+                    <p>Durante a realização desse jogo, um dos participantes é escolhido como contador, ele deve fechar os olhos e contar em voz alta enquanto os outros se escondem. Depois, o contador procura os demais.</p>
+                </div>
+
+                <div class="game">
+                    <h3 class="game-title">TELEFONE SEM FIO</h3>
+                    <div class="game-image">
+                        <img src="https://ik.imagekit.io/ssw2gbbpr/menina-e-menino-experimentando-falando-em-um-telefone-de-latas-com-fio_33070-5254.webp?updatedAt=1758070655913" alt="Ilustração do Telefone Sem Fio">
+                        <div class="image-label">Ilustração: Telefone Sem Fio</div>
+                    </div>
+                    <p>No telefone sem fio, uma pessoa comunica uma mensagem para a outra ao seu lado, sem repeti-la. Essa mensagem é repassada de participante para participante até alcançar o último, que a apresentará conforme a compreendeu.</p>
+                </div>
+
+                <div class="questions">
+                    <h2 style="color: #2c3e50; margin: 30px 0 20px; border-left: 4px solid #4CAF50; padding-left: 15px;">QUIZ: TESTE SEU CONHECIMENTO</h2>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="quiz-progress"></div>
+                    </div>
+                    
+                    <div class="question-counter" id="question-counter">Pergunta 1 de 6</div>
+                    
+                    <div class="question" id="question-1">
+                        <div class="question-mark current">1</div>
+                        <p><span class="question-number">1.</span> Quais jogos populares você conhece?</p>
+                        <div class="simple-answer">
+                            <p>Marque os jogos que você conhece:</p>
+                            <div class="option-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="game1" value="queimada">
+                                    Queimada
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="game2" value="pega-pega">
+                                    Pega-pega
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="game3" value="amarelinha">
+                                    Amarelinha
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="game4" value="cabodeguerra">
+                                    Cabo de guerra
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" id="game5" value="outro">
+                                    Outro: 
+                                    <input type="text" id="other-game" style="width: 200px; display: inline-block; margin-left: 10px;">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" disabled>Anterior</button>
+                            <button class="nav-button" onclick="showNextQuestion(1)">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question" id="question-2" style="display: none;">
+                        <div class="question-mark">2</div>
+                        <p><span class="question-number">2.</span> Segundo o texto, os jogos populares são passados de geração para geração através de:</p>
+                        <div class="options">
+                            <button class="option-button" data-question="q2" data-value="a">a) contos de fadas e celulares.</button>
+                            <button class="option-button" data-question="q2" data-value="b">b) histórias, lendas e canções.</button>
+                            <button class="option-button" data-question="q2" data-value="c">c) computadores, fábulas e mitos.</button>
+                            <button class="option-button" data-question="q2" data-value="d">d) piadas, canções e diagramas.</button>
+                        </div>
+                        <button onclick="checkAnswer(2, 'b')" class="check-button">Verificar Resposta</button>
+                        <div id="feedback2" class="feedback"></div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" onclick="showPreviousQuestion(2)">Anterior</button>
+                            <button class="nav-button" onclick="showNextQuestion(2)">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question" id="question-3" style="display: none;">
+                        <div class="question-mark">3</div>
+                        <p><span class="question-number">3.</span> Identifique os jogos das imagens:</p>
+                        <div class="simple-answer">
+                            <div class="image-question">
+                                <img src="https://ik.imagekit.io/ssw2gbbpr/17678968-criancas-brincando-de-esconde-esconde-de-desenhos-animados-vetor.jpg?updatedAt=1758070993310" alt="Imagem de jogo popular" style="max-width: 300px;">
+                                <div>
+                                    <p>Este jogo é:</p>
+                                    <div class="options">
+                                        <button class="option-button" data-question="q3a" data-value="esconde-esconde">Esconde-esconde</button>
+                                        <button class="option-button" data-question="q3a" data-value="pega-pega">Pega-pega</button>
+                                        <button class="option-button" data-question="q3a" data-value="queimada">Queimada</button>
+                                        <button class="option-button" data-question="q3a" data-value="amarelinha">Amarelinha</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="image-question" style="margin-top: 30px;">
+                                <img src="https://ik.imagekit.io/ssw2gbbpr/menina-e-menino-experimentando-falando-em-um-telefone-de-latas-com-fio_33070-5254.webp?updatedAt=1758070655913" alt="Imagem de jogo popular" style="max-width: 300px;">
+                                <div>
+                                    <p>Este jogo é:</p>
+                                    <div class="options">
+                                        <button class="option-button" data-question="q3b" data-value="telefone-sem-fio">Telefone sem fio</button>
+                                        <button class="option-button" data-question="q3b" data-value="dança-cadeiras">Dança das cadeiras</button>
+                                        <button class="option-button" data-question="q3b" data-value="batata-quente">Batata quente</button>
+                                        <button class="option-button" data-question="q3b" data-value="cabodeguerra">Cabo de guerra</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="checkQuestion3()" class="check-button">Verificar Respostas</button>
+                        <div id="feedback3" class="feedback"></div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" onclick="showPreviousQuestion(3)">Anterior</button>
+                            <button class="nav-button" onclick="showNextQuestion(3)">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question" id="question-4" style="display: none;">
+                        <div class="question-mark">4</div>
+                        <p><span class="question-number">4.</span> Em qual jogo apresentado no texto é preciso escolher um participante para ser o contador?</p>
+                        <div class="options">
+                            <button class="option-button" data-question="q4" data-value="a">a) Dança das cadeiras</button>
+                            <button class="option-button" data-question="q4" data-value="b">b) Telefone sem fio</button>
+                            <button class="option-button" data-question="q4" data-value="c">c) Esconde-esconde</button>
+                            <button class="option-button" data-question="q4" data-value="d">d) Pega-pega</button>
+                        </div>
+                        <button onclick="checkAnswer(4, 'c')" class="check-button">Verificar Resposta</button>
+                        <div id="feedback4" class="feedback"></div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" onclick="showPreviousQuestion(4)">Anterior</button>
+                            <button class="nav-button" onclick="showNextQuestion(4)">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question" id="question-5" style="display: none;">
+                        <div class="question-mark">5</div>
+                        <p><span class="question-number">5.</span> Veja a imagem abaixo.</p>
+                        <div class="game-image">
+                            <img src="https://ik.imagekit.io/ssw2gbbpr/children-playing-hopscotch-game-vector-600nw-2480284415.webp?updatedAt=1758071258456" style="max-width: 300px;">
+                            <div class="image-label">Imagem para identificação</div>
+                        </div>
+                        <p>Que jogo popular está sendo representado nessa imagem?</p>
+                        <div class="options">
+                            <button class="option-button" data-question="q5" data-value="a">a) Pular corda.</button>
+                            <button class="option-button" data-question="q5" data-value="b">b) Pega-pega.</button>
+                            <button class="option-button" data-question="q5" data-value="c">c) Amarelinha.</button>
+                            <button class="option-button" data-question="q5" data-value="d">d) Elástico.</button>
+                        </div>
+                        <button onclick="checkAnswer(5, 'c')" class="check-button">Verificar Resposta</button>
+                        <div id="feedback5" class="feedback"></div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" onclick="showPreviousQuestion(5)">Anterior</button>
+                            <button class="nav-button" onclick="showNextQuestion(5)">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question" id="question-6" style="display: none;">
+                        <div class="question-mark">6</div>
+                        <p><span class="question-number">6.</span> Leia o trecho abaixo.</p>
+                        <blockquote style="background: #f8f9fa; padding: 15px; border-left: 4px solid #3498db; border-radius: 5px; margin: 15px 0;">
+                            Nesse jogo, as pessoas ficam em fileira e transmitem uma mensagem para a outra pessoa ao seu lado, sem repeti-la. No final, o último participante anuncia a mensagem compreendida.
+                        </blockquote>
+                        <p>A que jogo o trecho se refere?</p>
+                        <div class="options">
+                            <button class="option-button" data-question="q6" data-value="a">a) Dança das cadeiras.</button>
+                            <button class="option-button" data-question="q6" data-value="b">b) Esconde-esconde.</button>
+                            <button class="option-button" data-question="q6" data-value="c">c) Batata quente.</button>
+                            <button class="option-button" data-question="q6" data-value="d">d) Telefone sem fio.</button>
+                        </div>
+                        <button onclick="checkAnswer(6, 'd')" class="check-button">Verificar Resposta</button>
+                        <div id="feedback6" class="feedback"></div>
+                        <div class="quiz-nav">
+                            <button class="nav-button" onclick="showPreviousQuestion(6)">Anterior</button>
+                            <button class="nav-button" onclick="calculateScore()">Finalizar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="score-section" id="score-section">
+                        <h2>RESULTADO FINAL</h2>
+                        <div class="final-score" id="final-score"></div>
+                        <button onclick="restartQuiz()" class="check-button">Refazer Quiz</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Feito por TecEduca360 / © 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Controle do menu mobile
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        hamburgerMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('show');
+            menuOverlay.classList.toggle('show');
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            hamburgerMenu.classList.remove('active');
+            mobileMenu.classList.remove('show');
+            this.classList.remove('show');
+        });
+
+        // Configuração do quiz
+        const totalQuestions = 6;
+        let currentQuestion = 1;
+        
+        // Atualizar barra de progresso e contador
+        function updateProgress() {
+            const progress = document.getElementById('quiz-progress');
+            const counter = document.getElementById('question-counter');
+            const percentage = ((currentQuestion - 1) / totalQuestions) * 100;
+            
+            progress.style.width = `${percentage}%`;
+            counter.textContent = `Pergunta ${currentQuestion} de ${totalQuestions}`;
+            
+            // Atualizar marcação das questões
+            updateQuestionMarks();
+        }
+        
+        // Atualizar marcação das questões
+        function updateQuestionMarks() {
+            // Remover classe 'current' de todas as questões
+            document.querySelectorAll('.question-mark').forEach(mark => {
+                mark.classList.remove('current');
+            });
+            
+            // Adicionar classe 'current' à questão atual
+            const currentMark = document.querySelector(`#question-${currentQuestion} .question-mark`);
+            if (currentMark) {
+                currentMark.classList.add('current');
+            }
+        }
+        
+        // Mostrar próxima pergunta
+        function showNextQuestion(current) {
+            document.getElementById(`question-${current}`).style.display = 'none';
+            currentQuestion = current + 1;
+            document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+            updateProgress();
+            
+            // Rolar para o topo da pergunta
+            document.getElementById(`question-${currentQuestion}`).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Mostrar pergunta anterior
+        function showPreviousQuestion(current) {
+            document.getElementById(`question-${current}`).style.display = 'none';
+            currentQuestion = current - 1;
+            document.getElementById(`question-${currentQuestion}`).style.display = 'block';
+            updateProgress();
+            
+            // Rolar para o topo da pergunta
+            document.getElementById(`question-${currentQuestion}`).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Adicionar eventos de clique aos botões de opção
+        document.querySelectorAll('.option-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                
+                // Remover seleção de outros botões do mesmo grupo
+                document.querySelectorAll(`.option-button[data-question="${question}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                });
+                
+                // Selecionar este botão
+                this.classList.add('selected');
+                
+                // Armazenar a resposta selecionada
+                this.setAttribute('data-selected', 'true');
+            });
+        });
+
+        // Função para verificar respostas
+        function checkAnswer(questionNumber, correctAnswer) {
+            let userAnswer;
+            let feedbackElement = document.getElementById('feedback' + questionNumber);
+            
+            // Encontrar a opção selecionada
+            const selectedOption = document.querySelector(`.option-button[data-question="q${questionNumber}"].selected`);
+            userAnswer = selectedOption ? selectedOption.getAttribute('data-value') : '';
+            
+            if (userAnswer === '') {
+                feedbackElement.textContent = "Por favor, selecione uma resposta antes de verificar.";
+                feedbackElement.className = 'feedback incorrect';
+                feedbackElement.style.display = 'block';
+                return;
+            }
+            
+            if (userAnswer === correctAnswer) {
+                feedbackElement.textContent = "✅ CERTO! Parabéns!";
+                feedbackElement.className = 'feedback correct';
+                // Destacar a resposta correta
+                selectedOption.classList.add('correct');
+                
+                // Marcar questão como respondida
+                markQuestionAsAnswered(questionNumber);
+            } else {
+                feedbackElement.textContent = "❌ ERRADO! Tente novamente!";
+                feedbackElement.className = 'feedback incorrect';
+                // Destacar a resposta incorreta e mostrar a correta
+                selectedOption.classList.add('incorrect');
+                
+                // Mostrar a resposta correta
+                const correctOption = document.querySelector(`.option-button[data-question="q${questionNumber}"][data-value="${correctAnswer}"]`);
+                if (correctOption) {
+                    correctOption.classList.add('correct');
+                }
+            }
+            
+            feedbackElement.style.display = 'block';
+            
+            // Desabilitar os botões após a verificação
+            document.querySelectorAll(`.option-button[data-question="q${questionNumber}"]`).forEach(btn => {
+                btn.style.cursor = 'not-allowed';
+                btn.disabled = true;
+            });
+        }
+
+        // Função para verificar a questão 3 (com duas partes)
+        function checkQuestion3() {
+            let feedbackElement = document.getElementById('feedback3');
+            let correctAnswers = 0;
+            let totalParts = 2;
+            
+            // Verificar primeira parte (3a)
+            const selectedOption3a = document.querySelector('.option-button[data-question="q3a"].selected');
+            const userAnswer3a = selectedOption3a ? selectedOption3a.getAttribute('data-value') : '';
+            
+            // Verificar segunda parte (3b)
+            const selectedOption3b = document.querySelector('.option-button[data-question="q3b"].selected');
+            const userAnswer3b = selectedOption3b ? selectedOption3b.getAttribute('data-value') : '';
+            
+            if (userAnswer3a === '' || userAnswer3b === '') {
+                feedbackElement.textContent = "Por favor, selecione respostas para ambas as imagens antes de verificar.";
+                feedbackElement.className = 'feedback incorrect';
+                feedbackElement.style.display = 'block';
+                return;
+            }
+            
+            // Verificar primeira imagem (deve ser esconde-esconde)
+            if (userAnswer3a === 'esconde-esconde') {
+                selectedOption3a.classList.add('correct');
+                correctAnswers++;
+            } else {
+                selectedOption3a.classList.add('incorrect');
+                // Mostrar a resposta correta
+                const correctOption3a = document.querySelector('.option-button[data-question="q3a"][data-value="esconde-esconde"]');
+                if (correctOption3a) {
+                    correctOption3a.classList.add('correct');
+                }
+            }
+            
+            // Verificar segunda imagem (deve ser telefone-sem-fio)
+            if (userAnswer3b === 'telefone-sem-fio') {
+                selectedOption3b.classList.add('correct');
+                correctAnswers++;
+            } else {
+                selectedOption3b.classList.add('incorrect');
+                // Mostrar a resposta correta
+                const correctOption3b = document.querySelector('.option-button[data-question="q3b"][data-value="telefone-sem-fio"]');
+                if (correctOption3b) {
+                    correctOption3b.classList.add('correct');
+                }
+            }
+            
+            // Exibir feedback
+            if (correctAnswers === totalParts) {
+                feedbackElement.textContent = "✅ CERTO! Parabéns! Você acertou ambas as identificações!";
+                feedbackElement.className = 'feedback correct';
+                
+                // Marcar questão como respondida
+                markQuestionAsAnswered(3);
+            } else {
+                feedbackElement.textContent = `❌ ERRADO! Você acertou ${correctAnswers} de ${totalParts} identificações. Tente novamente!`;
+                feedbackElement.className = 'feedback incorrect';
+            }
+            
+            feedbackElement.style.display = 'block';
+            
+            // Desabilitar os botões após a verificação
+            document.querySelectorAll('.option-button[data-question="q3a"], .option-button[data-question="q3b"]').forEach(btn => {
+                btn.style.cursor = 'not-allowed';
+                btn.disabled = true;
+            });
+        }
+        
+        // Função para marcar questão como respondida
+        function markQuestionAsAnswered(questionNumber) {
+            const questionMark = document.querySelector(`#question-${questionNumber} .question-mark`);
+            if (questionMark) {
+                questionMark.classList.add('answered');
+            }
+        }
+        
+        // Função para calcular a pontuação final
+        function calculateScore() {
+            let score = 0;
+            let total = 5; // Total de questões que podem ser pontuadas
+            
+            // Verificar questão 2
+            const q2Answer = document.querySelector('.option-button[data-question="q2"].selected');
+            if (q2Answer && q2Answer.getAttribute('data-value') === 'b') score++;
+            
+            // Verificar questão 3
+            const q3aAnswer = document.querySelector('.option-button[data-question="q3a"].selected');
+            if (q3aAnswer && q3aAnswer.getAttribute('data-value') === 'esconde-esconde') score++;
+            
+            const q3bAnswer = document.querySelector('.option-button[data-question="q3b"].selected');
+            if (q3bAnswer && q3bAnswer.getAttribute('data-value') === 'telefone-sem-fio') score++;
+            
+            // Verificar questão 4
+            const q4Answer = document.querySelector('.option-button[data-question="q4"].selected');
+            if (q4Answer && q4Answer.getAttribute('data-value') === 'c') score++;
+            
+            // Verificar questão 5
+            const q5Answer = document.querySelector('.option-button[data-question="q5"].selected');
+            if (q5Answer && q5Answer.getAttribute('data-value') === 'c') score++;
+            
+            // Verificar questão 6
+            const q6Answer = document.querySelector('.option-button[data-question="q6"].selected');
+            if (q6Answer && q6Answer.getAttribute('data-value') === 'd') score++;
+            
+            // Esconder a última pergunta e mostrar o resultado
+            document.getElementById('question-6').style.display = 'none';
+            document.getElementById('score-section').style.display = 'block';
+            
+            // Exibir pontuação final
+            const scoreElement = document.getElementById('final-score');
+            scoreElement.innerHTML = `<h3>Atividade concluída! Você acertou ${score} de ${total} questões.</h3>`;
+            
+            if (score === total) {
+                scoreElement.innerHTML += "<p>🎉 Excelente! Você conhece bem os jogos populares!</p>";
+            } else if (score >= total * 0.7) {
+                scoreElement.innerHTML += "<p>👍 Muito bom! Continue aprendendo sobre jogos populares!</p>";
+            } else if (score >= total * 0.5) {
+                scoreElement.innerHTML += "<p>💡 Bom trabalho! Pratique mais e você vai melhorar!</p>";
+            } else {
+                scoreElement.innerHTML += "<p>📚 Estude um pouco mais e tente novamente!</p>";
+            }
+            
+            // Rolar para o resultado
+            scoreElement.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Função para reiniciar o quiz
+        function restartQuiz() {
+            // Resetar todas as respostas
+            document.querySelectorAll('.option-button').forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+                btn.disabled = false;
+                btn.style.cursor = 'pointer';
+            });
+            
+            // Resetar checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+            
+            // Resetar campo de texto
+            document.getElementById('other-game').value = '';
+            
+            // Resetar feedbacks
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.style.display = 'none';
+            });
+            
+            // Resetar marcações das questões
+            document.querySelectorAll('.question-mark').forEach(mark => {
+                mark.classList.remove('answered');
+            });
+            
+            // Voltar para a primeira pergunta
+            document.querySelectorAll('.question').forEach(q => {
+                q.style.display = 'none';
+            });
+            document.getElementById('question-1').style.display = 'block';
+            document.getElementById('score-section').style.display = 'none';
+            
+            // Resetar progresso
+            currentQuestion = 1;
+            updateProgress();
+            
+            // Rolar para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Inicializar o quiz
+        updateProgress();
+    </script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charadas Super Fáceis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Menu Hamburguer */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1000;
+            position: relative;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        .hamburger-menu:hover span {
+            background: #ff6b6b;
+            box-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
+        }
+        
+        /* Menu mobile */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+        }
+        
+        .mobile-menu.show {
+            right: 0;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mobile-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .mobile-menu a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .mobile-menu a:hover:before {
+            left: 100%;
+        }
+        
+        .mobile-menu a:hover {
+            color: #ff6b6b;
+            background-color: rgba(255, 107, 107, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Overlay quando menu está aberto */
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            display: none;
+        }
+        
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* CONTEÚDO DO QUIZ DE CHARADAS */
+        .quiz-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .quiz-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .quiz-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .quiz-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-content {
+            padding: 30px;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff0f2 0%, #ffe8e8 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .student-info input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-counter {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .charada-section {
+            margin: 25px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .charada-section:hover {
+            transform: translateY(-3px);
+        }
+        
+        .charada-title {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #ff9ba9;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        
+        .charada-text {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, #0984e3 0%, #074a8f 100%);
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, #e6f2ff 0%, #d4e7ff 100%);
+            border-color: #2575fc;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.2);
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .check-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            margin: 0 10px;
+        }
+        
+        .check-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .reset-button {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+            margin: 0 10px;
+        }
+        
+        .reset-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+        
+        .feedback {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .quiz-results {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #c81d25;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar-large {
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-large {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-weight: bold;
+            color: #555;
+            padding-top: 20px;
+            border-top: 2px solid #ff9ba9;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu {
+                width: 85%;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .check-button, .reset-button {
+                width: 100%;
+                margin: 5px 0;
+            }
+            
+            .charada-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Menu -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">C</div>
+                    <h1>Charadas Divertidas</h1>
+                </div>
+                
+                <button class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="Educação.Física.html">Educação Física</a></li>
+          <li><a href="Língua.portuguesa.html">Língua portuguesa</a></li>
+          <li><a href="Matemática.html">Matemática</a></li>
+          <li><a href="Charadas.html">Charadas</a></li>
+        </ul>
+    </div>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Conteúdo do Quiz -->
+    <div class="container">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h1>CHARADAS SUPER FÁCEIS</h1>
+                <p class="quiz-subtitle">Teste sua lógica com essas charadas divertidas!</p>
+            </div>
+            
+            <div class="quiz-content">
+                <div class="student-info">
+                    <div>Nome: <input type="text" id="student-name"></div>
+                    <div>Idade: <input type="text" id="student-age"></div>
+                    <div>Escola: <input type="text" id="student-school"></div>
+                </div>
+
+                <div class="quiz-info">
+                    <div>Pontuação: <span id="score">0</span> pontos</div>
+                    <div>Nível: <span id="level">Iniciante</span></div>
+                </div>
+                
+                <div class="question-counter">
+                    Charada <span id="current-question">1</span> de <span id="total-questions">10</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+                
+                <div id="quiz-content">
+                    <!-- Charada 1 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 1</div>
+                        <div class="charada-text">O que é que quanto mais se tira, maior fica?</div>
+                        <div class="options">
+                            <button class="option" data-question="q1" data-value="a">Um buraco</button>
+                            <button class="option" data-question="q1" data-value="b">Uma vela</button>
+                            <button class="option" data-question="q1" data-value="c">Um bolo</button>
+                            <button class="option" data-question="q1" data-value="d">Uma árvore</button>
+                        </div>
+                        <div id="feedback-q1" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 2 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 2</div>
+                        <div class="charada-text">O que é que tem cabeça e tem dente, mas não é gente?</div>
+                        <div class="options">
+                            <button class="option" data-question="q2" data-value="a">Um cachorro</button>
+                            <button class="option" data-question="q2" data-value="b">Um alho</button>
+                            <button class="option" data-question="q2" data-value="c">Um pente</button>
+                            <button class="option" data-question="q2" data-value="d">Um leão</button>
+                        </div>
+                        <div id="feedback-q2" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 3 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 3</div>
+                        <div class="charada-text">O que é que anda com os pés na cabeça?</div>
+                        <div class="options">
+                            <button class="option" data-question="q3" data-value="a">Um pássaro</button>
+                            <button class="option" data-question="q3" data-value="b">Um piolho</button>
+                            <button class="option" data-question="q3" data-value="c">Um sapato</button>
+                            <button class="option" data-question="q3" data-value="d">Um chapéu</button>
+                        </div>
+                        <div id="feedback-q3" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 4 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 4</div>
+                        <div class="charada-text">O que é que quanto mais se lava, mais sujo fica?</div>
+                        <div class="options">
+                            <button class="option" data-question="q4" data-value="a">Água</button>
+                            <button class="option" data-question="q4" data-value="b">Sabão</button>
+                            <button class="option" data-question="q4" data-value="c">Sabonete</button>
+                            <button class="option" data-question="q4" data-value="d">Toalha</button>
+                        </div>
+                        <div id="feedback-q4" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 5 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 5</div>
+                        <div class="charada-text">O que é que quanto mais se encurta, mais comprido fica?</div>
+                        <div class="options">
+                            <button class="option" data-question="q5" data-value="a">Uma estrada</button>
+                            <button class="option" data-question="q5" data-value="b">Um lápis</button>
+                            <button class="option" data-question="q5" data-value="c">Uma vela</button>
+                            <button class="option" data-question="q5" data-value="d">Uma corda</button>
+                        </div>
+                        <div id="feedback-q5" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 6 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 6</div>
+                        <div class="charada-text">O que é que tem chave mas não abre portas?</div>
+                        <div class="options">
+                            <button class="option" data-question="q6" data-value="a">Um cadeado</button>
+                            <button class="option" data-question="q6" data-value="b">Um piano</button>
+                            <button class="option" data-question="q6" data-value="c">Um carro</button>
+                            <button class="option" data-question="q6" data-value="d">Uma gaveta</button>
+                        </div>
+                        <div id="feedback-q6" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 7 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 7</div>
+                        <div class="charada-text">O que é que cai em pé e corre deitado?</div>
+                        <div class="options">
+                            <button class="option" data-question="q7" data-value="a">Uma pessoa</button>
+                            <button class="option" data-question="q7" data-value="b">A chuva</button>
+                            <button class="option" data-question="q7" data-value="c">Um rio</button>
+                            <button class="option" data-question="q7" data-value="d">Um gato</button>
+                        </div>
+                        <div id="feedback-q7" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 8 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 8</div>
+                        <div class="charada-text">O que é que quanto mais se tira mais se tem?</div>
+                        <div class="options">
+                            <button class="option" data-question="q8" data-value="a">Fotografias</button>
+                            <button class="option" data-question="q8" data-value="b">Dinheiro</button>
+                            <button class="option" data-question="q8" data-value="c">Amigos</button>
+                            <button class="option" data-question="q8" data-value="d">Problemas</button>
+                        </div>
+                        <div id="feedback-q8" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 9 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 9</div>
+                        <div class="charada-text">O que é que todos têm mas ninguém pode perder?</div>
+                        <div class="options">
+                            <button class="option" data-question="q9" data-value="a">A sombra</button>
+                            <button class="option" data-question="q9" data-value="b">O nome</button>
+                            <button class="option" data-question="q9" data-value="c">A respiração</button>
+                            <button class="option" data-question="q9" data-value="d">O tempo</button>
+                        </div>
+                        <div id="feedback-q9" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Charada 10 -->
+                    <div class="charada-section">
+                        <div class="charada-title">Charada 10</div>
+                        <div class="charada-text">O que é que quanto mais se olha, menos se vê?</div>
+                        <div class="options">
+                            <button class="option" data-question="q10" data-value="a">O escuro</button>
+                            <button class="option" data-question="q10" data-value="b">O sol</button>
+                            <button class="option" data-question="q10" data-value="c">O vento</button>
+                            <button class="option" data-question="q10" data-value="d">O futuro</button>
+                        </div>
+                        <div id="feedback-q10" class="feedback"></div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="check-button" onclick="checkAnswers()">Verificar Respostas</button>
+                    <button class="reset-button" onclick="resetAnswers()">Limpar Respostas</button>
+                    <button class="check-button" onclick="showResults()">Ver Resultado Final</button>
+                </div>
+                
+                <div class="quiz-results" id="quiz-results">
+                    <h2>Resultado do Quiz</h2>
+                    <div class="score" id="final-score">0/10</div>
+                    <div class="progress-bar-large">
+                        <div class="progress-large" id="progress-large"></div>
+                    </div>
+                    <p id="result-message"></p>
+                    <button class="reset-button" onclick="resetQuiz()">Fazer Novamente</button>
+                </div>
+                
+                <div class="footer">
+                    <p>Charadas Divertidas - Para todas as idades!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Respostas corretas
+        const correctAnswers = {
+            q1: "a",
+            q2: "b",
+            q3: "b",
+            q4: "a",
+            q5: "c",
+            q6: "b",
+            q7: "b",
+            q8: "a",
+            q9: "a",
+            q10: "a"
+        };
+
+        // Controle do menu mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuOverlay = document.getElementById('menuOverlay');
+            
+            if (hamburgerMenu && mobileMenu && menuOverlay) {
+                hamburgerMenu.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                    mobileMenu.classList.toggle('show');
+                    menuOverlay.classList.toggle('show');
+                });
+                
+                menuOverlay.addEventListener('click', function() {
+                    hamburgerMenu.classList.remove('active');
+                    mobileMenu.classList.remove('show');
+                    this.classList.remove('show');
+                });
+            }
+            
+            // Inicializar o quiz
+            initQuiz();
+        });
+
+        // Adicionar event listeners para os botões de alternativa
+        document.querySelectorAll('.option').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                
+                // Remover seleção anterior para esta pergunta
+                document.querySelectorAll(`.option[data-question="${question}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.classList.remove('correct');
+                    btn.classList.remove('incorrect');
+                });
+                
+                // Adicionar seleção para o botão clicado
+                this.classList.add('selected');
+                
+                // Ocultar feedback anterior
+                const feedbackElement = document.getElementById(`feedback-${question}`);
+                if (feedbackElement) {
+                    feedbackElement.style.display = 'none';
+                }
+            });
+        });
+
+        // Inicializar o quiz
+        function initQuiz() {
+            const totalQuestionsElement = document.getElementById('total-questions');
+            if (totalQuestionsElement) {
+                totalQuestionsElement.textContent = Object.keys(correctAnswers).length;
+            }
+            updateProgressBar();
+        }
+
+        // Atualizar a barra de progresso
+        function updateProgressBar() {
+            let answeredCount = 0;
+            for (const id of Object.keys(correctAnswers)) {
+                const selectedButton = document.querySelector(`.option[data-question="${id}"].selected`);
+                if (selectedButton) {
+                    answeredCount++;
+                }
+            }
+            const progress = (answeredCount / Object.keys(correctAnswers).length) * 100;
+            const progressBar = document.getElementById('progress-bar');
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+            const currentQuestion = document.getElementById('current-question');
+            if (currentQuestion) {
+                currentQuestion.textContent = answeredCount + 1;
+            }
+        }
+
+        function checkAnswers() {
+            let correctCount = 0;
+            
+            // Verificar todas as questões
+            for (let i = 1; i <= 10; i++) {
+                const questionId = `q${i}`;
+                const selectedButton = document.querySelector(`.option[data-question="${questionId}"].selected`);
+                
+                if (selectedButton) {
+                    const selectedValue = selectedButton.getAttribute('data-value');
+                    const isCorrect = selectedValue === correctAnswers[questionId];
+                    
+                    // Aplicar estilo visual
+                    if (isCorrect) {
+                        selectedButton.classList.add('correct');
+                        correctCount++;
+                        showFeedback(questionId, '✅ CERTO! Parabéns!', true);
+                    } else {
+                        selectedButton.classList.add('incorrect');
+                        showFeedback(questionId, '❌ ERRADO! Tente novamente.', false);
+                        
+                        // Mostrar também a alternativa correta
+                        const correctButton = document.querySelector(`.option[data-question="${questionId}"][data-value="${correctAnswers[questionId]}"]`);
+                        if (correctButton) {
+                            correctButton.classList.add('correct');
+                        }
+                    }
+                }
+            }
+            
+            // Atualizar pontuação
+            const scoreElement = document.getElementById('score');
+            if (scoreElement) {
+                scoreElement.textContent = correctCount;
+            }
+            
+            // Atualizar nível
+            updateLevel(correctCount);
+            
+            return correctCount;
+        }
+
+        function updateLevel(correctCount) {
+            let level = "Iniciante";
+            
+            if (correctCount >= 9) {
+                level = "Mestre das Charadas";
+            } else if (correctCount >= 7) {
+                level = "Expert";
+            } else if (correctCount >= 5) {
+                level = "Intermediário";
+            } else if (correctCount >= 3) {
+                level = "Aprendiz";
+            }
+            
+            const levelElement = document.getElementById('level');
+            if (levelElement) {
+                levelElement.textContent = level;
+            }
+        }
+
+        function showFeedback(questionId, message, isCorrect) {
+            const feedbackElement = document.getElementById(`feedback-${questionId}`);
+            if (feedbackElement) {
+                feedbackElement.textContent = message;
+                feedbackElement.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+                feedbackElement.style.display = 'block';
+            }
+        }
+
+        function resetAnswers() {
+            // Limpar todas as seleções e estilos
+            document.querySelectorAll('.option').forEach(button => {
+                button.classList.remove('selected');
+                button.classList.remove('correct');
+                button.classList.remove('incorrect');
+            });
+            
+            // Ocultar todos os feedbacks
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+            });
+            
+            // Ocultar resultados
+            const resultsContainer = document.getElementById('quiz-results');
+            if (resultsContainer) {
+                resultsContainer.style.display = 'none';
+            }
+            
+            // Resetar pontuação
+            const scoreElement = document.getElementById('score');
+            if (scoreElement) {
+                scoreElement.textContent = '0';
+            }
+            
+            // Resetar nível
+            const levelElement = document.getElementById('level');
+            if (levelElement) {
+                levelElement.textContent = 'Iniciante';
+            }
+            
+            updateProgressBar();
+        }
+
+        function showResults() {
+            const correctCount = checkAnswers();
+            const finalScoreElement = document.getElementById('final-score');
+            const progressLargeElement = document.getElementById('progress-large');
+            const resultMessage = document.getElementById('result-message');
+            const resultsContainer = document.getElementById('quiz-results');
+            
+            const percentage = (correctCount / 10) * 100;
+            
+            if (finalScoreElement) {
+                finalScoreElement.textContent = `${correctCount}/10`;
+            }
+            
+            if (progressLargeElement) {
+                progressLargeElement.style.width = `${percentage}%`;
+            }
+            
+            if (resultMessage) {
+                if (percentage >= 90) {
+                    resultMessage.textContent = '🎉 Excelente! Você é um gênio das charadas!';
+                } else if (percentage >= 70) {
+                    resultMessage.textContent = '👍 Muito bom! Você tem um ótimo raciocínio!';
+                } else if (percentage >= 50) {
+                    resultMessage.textContent = '💡 Bom trabalho! Continue praticando para melhorar!';
+                } else {
+                    resultMessage.textContent = '😊 Continue tentando! A prática leva à perfeição!';
+                }
+            }
+            
+            if (resultsContainer) {
+                resultsContainer.style.display = 'block';
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetQuiz() {
+            resetAnswers();
+        }
+    </script>
+</body>
+</html>

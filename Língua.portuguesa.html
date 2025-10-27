@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Morango do Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Menu Hamburguer */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            margin-left: auto;
+            z-index: 1000;
+            position: relative;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        .hamburger-menu:hover span {
+            background: #2575fc;
+            box-shadow: 0 0 8px rgba(37, 117, 252, 0.5);
+        }
+        
+        /* Menu mobile */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -50%;
+            width: 30%;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            padding: 80px 30px 30px 30px;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+        }
+        
+        .mobile-menu.show {
+            display: block;
+            right: 0;
+        }
+        
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .mobile-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .mobile-menu a:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(37, 117, 252, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .mobile-menu a:hover:before {
+            left: 100%;
+        }
+        
+        .mobile-menu a:hover {
+            color: #2575fc;
+            background-color: rgba(37, 117, 252, 0.08);
+            border: 1px solid rgba(37, 117, 252, 0.2);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Overlay quando menu está aberto */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+        }
+        
+        .menu-overlay.show {
+            display: block;
+        }
+
+        /* CONTEÚDO DO QUIZ MORANGO DO AMOR */
+        .quiz-container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .quiz-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c81d25 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .quiz-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .quiz-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .quiz-content {
+            padding: 30px;
+        }
+        
+        .header-image {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .header-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 5px solid #fff;
+        }
+        
+        .image-caption {
+            font-style: italic;
+            color: #777;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #fff0f2 0%, #ffe8e8 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .ingredients {
+            background: linear-gradient(135deg, #fff8f8 0%, #fff0f0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #ff9ba9;
+        }
+        
+        .ingredients ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .ingredients li {
+            margin-bottom: 10px;
+            padding-left: 35px;
+            text-indent: -25px;
+        }
+        
+        .ingredients input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.3);
+        }
+        
+        .preparation {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .preparation p {
+            margin: 15px 0;
+            padding-left: 15px;
+        }
+        
+        .questions {
+            margin-top: 30px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #c81d25;
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .alternatives {
+            margin-top: 15px;
+            margin-left: 25px;
+        }
+        
+        .alternative-button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin: 10px 0;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .alternative-button:hover {
+            background-color: #f0f8ff;
+            border-color: #2575fc;
+            transform: translateY(-2px);
+        }
+        
+        .alternative-button.selected {
+            background: linear-gradient(135deg, #e6f2ff 0%, #d4e7ff 100%);
+            border-color: #2575fc;
+            box-shadow: 0 4px 8px rgba(37, 117, 252, 0.2);
+        }
+        
+        .alternative-button.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .alternative-button.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .feedback {
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .feedback.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+        
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .check-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+            margin: 0 10px;
+        }
+        
+        .check-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .reset-button {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+            margin: 0 10px;
+        }
+        
+        .reset-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+        
+        .quiz-results {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #c81d25;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .source {
+            font-size: 0.9em;
+            color: #777;
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            font-weight: bold;
+            color: #555;
+            padding-top: 20px;
+            border-top: 2px solid #ff9ba9;
+        }
+        
+        @media (max-width: 768px) {
+            .quiz-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-menu {
+                width: 85%;
+                right: -85%;
+            }
+            
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .controls {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .check-button, .reset-button {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com Menu -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">Q</div>
+                    <h1>Quiz Educativo</h1>
+                </div>
+                
+                <button class="hamburger-menu" id="hamburgerMenu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="Educação.Física.html">Educação Física</a></li>
+          <li><a href="Língua.portuguesa.html">Língua portuguesa</a></li>
+          <li><a href="Matemática.html">Matemática</a></li>
+          <li><a href="Charadas.html">Charadas</a></li>
+        </ul>
+    </div>
+    
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <!-- Conteúdo do Quiz -->
+    <div class="container">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h1>QUIZ - MORANGO DO AMOR</h1>
+                <p class="quiz-subtitle">Teste seus conhecimentos sobre receitas culinárias</p>
+            </div>
+            
+            <div class="quiz-content">
+                <div class="header-image">
+                    <img src="https://ik.imagekit.io/ssw2gbbpr/demanda-por-morango-do-amor-eleva-preco-da-fruta-e-representa-oportunidade-a-comerciantes.jpg.webp?updatedAt=1758071555427" alt="Morango do Amor - imagem ilustrativa" title="Morango do Amor">
+                    <div class="image-caption">Imagem ilustrativa: Morangos do Amor</div>
+                </div>
+                
+                <div class="student-info">
+                    <div>Estudante: <input type="text" class="answer-field" id="student-name" style="width: 70%;"></div>
+                    <div>Data: <input type="text" class="answer-field" id="student-date" style="width: 30%;"></div>
+                    <div>Professor (a): <input type="text" class="answer-field" id="student-teacher" style="width: 70%;"></div>
+                    <div>Turma: <input type="text" class="answer-field" id="student-class" style="width: 30%;"></div>
+                    <div>Escola: <input type="text" class="answer-field" id="student-school" style="width: 70%;"></div>
+                </div>
+                
+                <p>Leia o texto abaixo para responder às questões 1 – 15.</p>
+                
+                <h2 style="color: #c81d25; margin: 25px 0 15px; border-left: 4px solid #ff6b6b; padding-left: 15px;">MORANGO DO AMOR</h2>
+                
+                <h3 style="color: #d64d55; background-color: #fff0f2; padding: 12px; border-radius: 8px; margin: 20px 0;">INGREDIENTES (12 PORÇÕES)</h3>
+                <div class="ingredients">
+                    <ul>
+                        <li><input type="checkbox"> 12 morangos</li>
+                        <li><input type="checkbox"> 1 lata de leite condensado</li>
+                        <li><input type="checkbox"> 3 colheres (sopa) de leite em pó</li>
+                        <li><input type="checkbox"> 1/2 caixa de creme de leite</li>
+                        <li><input type="checkbox"> 1 colher (sopa) de manteiga</li>
+                        <li><input type="checkbox"> 2 e 1/2 xícaras de açúcar</li>
+                        <li><input type="checkbox"> 1 e 1/2 xícara de água</li>
+                        <li><input type="checkbox"> 2 colheres (sopa) de vinagre</li>
+                        <li><input type="checkbox"> gotinhas de corante vermelho</li>
+                    </ul>
+                </div>
+                
+                <h3 style="color: #6a11cb; background-color: #f0f8ff; padding: 12px; border-radius: 8px; margin: 20px 0;">MODO DE PREPARO: (40 minutos)</h3>
+                <div class="preparation">
+                    <p>- Lave os morangos e remova o cabinho com as folhas e seque-os bem;</p>
+                    <p>- Prepare o brigadeiro branco misturando leite condensado, leite em pó, creme de leite e manteiga em fogo médio, mexa até engrossar, ficar bem consistente e soltar do fundo da panela;</p>
+                    <p>- Deixe esfriar completamente, separe bolinhas de brigadeiro e abra na mão até formar um disco;</p>
+                    <p>- Coloque o morango no meio e puxe a massa do brigadeiro até grudar e cobrir o morango por inteiro;</p>
+                    <p>- Enrole na mão para deixar bem uniforme e espete no palito sem atravessar e deixe na geladeira por 10 minutos enquanto prepara a calda para manter firme;</p>
+                    <p>- Para a calda de caramelo, misture açúcar, água, vinagre e corante antes de ligar o fogo. Depois ligue em fogo baixo e não mexa mais para não passar do ponto;</p>
+                    <p>- Cozinhe por 15 minutos até dissolver, borbulhar e chegar em ponto de bala dura, se tender um termômetro culinário, deve atingir 150ºC;</p>
+                    <p>- Caso não tenha, teste pingando uma gota do caramelo em um copo com água fria e veja se endurece;</p>
+                    <p>- Tire a calda de caramelo do fogo e cubra os morangos com ela, escorra o excesso e coloque-os sobre um recipiente com papel-manteica ou untado;</p>
+                    <p>- Deixe secar e pronto! Se quiser pode tirar do palito depois ou comer assim mesmo.</p>
+                </div>
+                
+                <p class="source">Disponível em: https://www.tudogostoso.com.br/receita/320002-morango-do-amor.html. Adaptado por TSAJ</p>
+                
+                <h2 style="color: #c81d25; margin: 30px 0 20px; border-left: 4px solid #ff6b6b; padding-left: 15px;">Quiz</h2>
+                <div class="questions">
+                    <!-- Questão 1 -->
+                    <div class="question">
+                        <p><span class="question-number">1.</span> O texto lido é do gênero receita. Isso pode ser justificado porque o texto</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q1" data-value="a">a) anuncia um produto para vender.</button>
+                            <button class="alternative-button" data-question="q1" data-value="b">b) faz o leitor se divertir com uma história.</button>
+                            <button class="alternative-button" data-question="q1" data-value="c">c) informa sobre um fato que aconteceu.</button>
+                            <button class="alternative-button" data-question="q1" data-value="d">d) ensina como preparar uma comida.</button>
+                        </div>
+                        <div id="feedback-q1" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 2 -->
+                    <div class="question">
+                        <p><span class="question-number">2.</span> Leia os trechos abaixo e selecione a ordem correta em que aparecem na receita:</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q2" data-value="a">a) 1, 2, 3, 4</button>
+                            <button class="alternative-button" data-question="q2" data-value="b">b) 1, 3, 2, 4</button>
+                            <button class="alternative-button" data-question="q2" data-value="c">c) 2, 1, 3, 4</button>
+                            <button class="alternative-button" data-question="q2" data-value="d">d) 3, 1, 2, 4</button>
+                        </div>
+                        <div id="feedback-q2" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 3 -->
+                    <div class="question">
+                        <p><span class="question-number">3.</span> Os verbos: "leve, prepare, deixe, coloque, enrole, tire, cozinhe...." empregados no "modo de preparo", no início de cada frase, indicam</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q3" data-value="a">a) desejo.</button>
+                            <button class="alternative-button" data-question="q3" data-value="b">b) dúvida.</button>
+                            <button class="alternative-button" data-question="q3" data-value="c">c) certeza.</button>
+                            <button class="alternative-button" data-question="q3" data-value="d">d) ordem.</button>
+                        </div>
+                        <div id="feedback-q3" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 4 -->
+                    <div class="question">
+                        <p><span class="question-number">4.</span> No trecho: ".... em fogo médio, mexa até engrossar...", a palavra "engrossar" quer dizer</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q4" data-value="a">a) esfriar completamente.</button>
+                            <button class="alternative-button" data-question="q4" data-value="b">b) aumentar a quantidade.</button>
+                            <button class="alternative-button" data-question="q4" data-value="c">c) ficar mais denso e sólido.</button>
+                            <button class="alternative-button" data-question="q4" data-value="d">d) ficar mais doce e rígido.</button>
+                        </div>
+                        <div id="feedback-q4" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 5 -->
+                    <div class="question">
+                        <p><span class="question-number">5.</span> Conforme o texto, por que não se pode mexer a calda depois de ligar o fogo?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q5" data-value="a">a) Para evitar que a calda fique muito doce</button>
+                            <button class="alternative-button" data-question="q5" data-value="b">b) Para não alterar a cor da calda</button>
+                            <button class="alternative-button" data-question="q5" data-value="c">c) Para não passar do ponto</button>
+                            <button class="alternative-button" data-question="q5" data-value="d">d) Para economizar energia</button>
+                        </div>
+                        <div id="feedback-q5" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 6 -->
+                    <div class="question">
+                        <p><span class="question-number">6.</span> Em: "Coloque o morango no meio e puxe a massa do brigadeiro até grudar e cobrir o morango por inteiro.", o uso do "até", nesta frase, foi empregado com ideia de</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q6" data-value="a">a) limite.</button>
+                            <button class="alternative-button" data-question="q6" data-value="b">b) modo.</button>
+                            <button class="alternative-button" data-question="q6" data-value="c">c) tempo.</button>
+                            <button class="alternative-button" data-question="q6" data-value="d">d) causa.</button>
+                        </div>
+                        <div id="feedback-q6" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 7 -->
+                    <div class="question">
+                        <p><span class="question-number">7.</span> O que será feito nessa receita?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q7" data-value="a">a) Um bolo de morango</button>
+                            <button class="alternative-button" data-question="q7" data-value="b">b) Uma salada de frutas</button>
+                            <button class="alternative-button" data-question="q7" data-value="c">c) Morangos cobertos com brigadeiro e caramelo</button>
+                            <button class="alternative-button" data-question="q7" data-value="d">d) Um sorvete de morango</button>
+                        </div>
+                        <div id="feedback-q7" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 8 -->
+                    <div class="question">
+                        <p><span class="question-number">8.</span> Relacione as palavras aos seus sinônimos.</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q8" data-value="a">a) Coloque - Adicione; Uniforme - Homogêneo; Dissolver - Desmanchar; Engrossar - Encorpar; Remova - Retire</button>
+                            <button class="alternative-button" data-question="q8" data-value="b">b) Coloque - Retire; Uniforme - Desmanchar; Dissolver - Encorpar; Engrossar - Homogêneo; Remova - Adicione</button>
+                            <button class="alternative-button" data-question="q8" data-value="c">c) Coloque - Homogêneo; Uniforme - Adicione; Dissolver - Retire; Engrossar - Desmanchar; Remova - Encorpar</button>
+                            <button class="alternative-button" data-question="q8" data-value="d">d) Coloque - Encorpar; Uniforme - Retire; Dissolver - Homogêneo; Engrossar - Adicione; Remova - Desmanchar</button>
+                        </div>
+                        <div id="feedback-q8" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 9 -->
+                    <div class="question">
+                        <p><span class="question-number">9.</span> O título da receita é "Morango do Amor", por que esse nome pode ter sido escolhido?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q9" data-value="a">a) Porque o morango é feito só para namorados.</button>
+                            <button class="alternative-button" data-question="q9" data-value="b">b) Porque a receita leva um ingrediente secreto chamado "amor".</button>
+                            <button class="alternative-button" data-question="q9" data-value="c">c) Porque o doce é vermelho como um coração, e lembra carinho e cuidado.</button>
+                            <button class="alternative-button" data-question="q9" data-value="d">d) Porque os morangos são colhidos no Dia dos Namorados.</button>
+                        </div>
+                        <div id="feedback-q9" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 10 -->
+                    <div class="question">
+                        <p><span class="question-number">10.</span> Porque é importante seguir todas as orientações do texto para preparar essa receita?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q10" data-value="a">a) Para economizar ingredientes</button>
+                            <button class="alternative-button" data-question="q10" data-value="b">b) Para o resultado ser bem-sucedido e a comida ficar saborosa</button>
+                            <button class="alternative-button" data-question="q10" data-value="c">c) Para impressionar os convidados</button>
+                            <button class="alternative-button" data-question="q10" data-value="d">d) Para terminar mais rápido a receita</button>
+                        </div>
+                        <div id="feedback-q10" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 11 -->
+                    <div class="question">
+                        <p><span class="question-number">11.</span> Leia as frases retiradas do texto e selecione a opção que mostra as palavras grifadas no plural, com as adaptações necessárias:</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q11" data-value="a">a) Coloque os morangos no meio e puxe as massas do brigadeiro. Tire as caldas de caramelo do fogo. Enrole nas mãos para deixar bem uniforme.</button>
+                            <button class="alternative-button" data-question="q11" data-value="b">b) Coloque os morangos no meio e puxe a massa do brigadeiro. Tire a calda de caramelo do fogo. Enrole na mão para deixar bem uniforme.</button>
+                            <button class="alternative-button" data-question="q11" data-value="c">c) Coloque o morango no meio e puxe as massas do brigadeiro. Tire as caldas de caramelo do fogo. Enrole nas mãos para deixar bem uniforme.</button>
+                            <button class="alternative-button" data-question="q11" data-value="d">d) Coloque os morangos no meio e puxe as massas do brigadeiro. Tire a calda de caramelo do fogo. Enrole na mão para deixar bem uniforme.</button>
+                        </div>
+                        <div id="feedback-q11" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 12 -->
+                    <div class="question">
+                        <p><span class="question-number">12.</span> Releia novamente o trecho abaixo. "Deixe esfriar completamente". A que etapa da receita se refere esse trecho?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q12" data-value="a">a) Ao preparo da calda de caramelo</button>
+                            <button class="alternative-button" data-question="q12" data-value="b">b) Ao resfriamento do brigadeiro branco após o preparo</button>
+                            <button class="alternative-button" data-question="q12" data-value="c">c) Ao processo de lavagem dos morangos</button>
+                            <button class="alternative-button" data-question="q12" data-value="d">d) Ao momento de cobrir os morangos com a calda</button>
+                        </div>
+                        <div id="feedback-q12" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 13 -->
+                    <div class="question">
+                        <p><span class="question-number">13.</span> No fragmento: "Caso não tenha, teste pingando...", a palavra grifada introduz uma ideia de</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q13" data-value="a">a) tempo.</button>
+                            <button class="alternative-button" data-question="q13" data-value="b">b) condição.</button>
+                            <button class="alternative-button" data-question="q13" data-value="c">c) consequência.</button>
+                            <button class="alternative-button" data-question="q13" data-value="d">d) causa.</button>
+                        </div>
+                        <div id="feedback-q13" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 14 -->
+                    <div class="question">
+                        <p><span class="question-number">14.</span> Quais ingredientes são utilizados para preparar o brigadeiro branco nesta receita?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q14" data-value="a">a) Leite condensado, leite em pó, creme de leite e manteiga</button>
+                            <button class="alternative-button" data-question="q14" data-value="b">b) Leite condensado, açúcar, água e vinagre</button>
+                            <button class="alternative-button" data-question="q14" data-value="c">c) Morangos, leite condensado e leite em pó</button>
+                            <button class="alternative-button" data-question="q14" data-value="d">d) Açúcar, água, vinagre e corante vermelho</button>
+                        </div>
+                        <div id="feedback-q14" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Questão 15 -->
+                    <div class="question">
+                        <p><span class="question-number">15.</span> Qual das seguintes opções melhor descreve o que você aprendeu com esta receita?</p>
+                        <div class="alternatives">
+                            <button class="alternative-button" data-question="q15" data-value="a">a) Aprendi sobre os ingredientes do morango do amor e como prepará-lo seguindo instruções específicas</button>
+                            <button class="alternative-button" data-question="q15" data-value="b">b) Aprendi que morangos são frutas vermelhas que crescem em arbustos</button>
+                            <button class="alternative-button" data-question="q15" data-value="c">c) Aprendi que receitas culinárias são textos informativos sobre alimentos</button>
+                            <button class="alternative-button" data-question="q15" data-value="d">d) Aprendi que o brigadeiro é um doce tradicional brasileiro</button>
+                        </div>
+                        <div id="feedback-q15" class="feedback"></div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="check-button" onclick="checkAnswers()">Verificar Respostas</button>
+                    <button class="reset-button" onclick="resetAnswers()">Limpar Respostas</button>
+                    <button class="check-button" onclick="showResults()">Ver Resultado Final</button>
+                </div>
+                
+                <div class="quiz-results" id="quiz-results">
+                    <h2>Resultado do Quiz</h2>
+                    <div class="score" id="score">0/15</div>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                    <p id="result-message"></p>
+                    <button class="reset-button" onclick="resetQuiz()">Fazer Novamente</button>
+                </div>
+                
+                <div class="footer">
+                    Tudo Sala de Aula
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Respostas corretas
+        const correctAnswers = {
+            q1: "d",
+            q2: "b",
+            q3: "d",
+            q4: "c",
+            q5: "c",
+            q6: "a",
+            q7: "c",
+            q8: "a",
+            q9: "c",
+            q10: "b",
+            q11: "a",
+            q12: "b",
+            q13: "b",
+            q14: "a",
+            q15: "a"
+        };
+
+        // Controle do menu mobile
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        
+        hamburgerMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+            this.classList.toggle('active');
+            mobileMenu.classList.toggle('show');
+            menuOverlay.classList.toggle('show');
+        });
+        
+        menuOverlay.addEventListener('click', function() {
+            hamburgerMenu.classList.remove('active');
+            mobileMenu.classList.remove('show');
+            this.classList.remove('show');
+        });
+
+        // Adicionar event listeners para os botões de alternativa
+        document.querySelectorAll('.alternative-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const question = this.getAttribute('data-question');
+                
+                // Remover seleção anterior para esta pergunta
+                document.querySelectorAll(`.alternative-button[data-question="${question}"]`).forEach(btn => {
+                    btn.classList.remove('selected');
+                    btn.classList.remove('correct');
+                    btn.classList.remove('incorrect');
+                });
+                
+                // Adicionar seleção para o botão clicado
+                this.classList.add('selected');
+                
+                // Verificar se a resposta está correta
+                const selectedValue = this.getAttribute('data-value');
+                const isCorrect = selectedValue === correctAnswers[question];
+                
+                // Aplicar estilo visual imediato
+                if (isCorrect) {
+                    this.classList.add('correct');
+                    showFeedback(question, '✅ CERTO! Parabéns!', true);
+                } else {
+                    this.classList.add('incorrect');
+                    showFeedback(question, '❌ ERRADO! Tente novamente.', false);
+                    
+                    // Mostrar também a alternativa correta
+                    const correctButton = document.querySelector(`.alternative-button[data-question="${question}"][data-value="${correctAnswers[question]}"]`);
+                    if (correctButton) {
+                        correctButton.classList.add('correct');
+                    }
+                }
+            });
+        });
+
+        function showFeedback(questionId, message, isCorrect) {
+            const feedbackElement = document.getElementById(`feedback-${questionId}`);
+            feedbackElement.textContent = message;
+            feedbackElement.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+            feedbackElement.style.display = 'block';
+        }
+
+        function checkAnswers() {
+            let correctCount = 0;
+            let totalQuestions = 0;
+            
+            // Verificar todas as questões
+            for (let i = 1; i <= 15; i++) {
+                const questionId = `q${i}`;
+                const selectedButton = document.querySelector(`.alternative-button[data-question="${questionId}"].selected`);
+                
+                if (selectedButton) {
+                    totalQuestions++;
+                    const selectedValue = selectedButton.getAttribute('data-value');
+                    
+                    if (selectedValue === correctAnswers[questionId]) {
+                        correctCount++;
+                    }
+                }
+            }
+            
+            return { correct: correctCount, total: totalQuestions };
+        }
+
+        function resetAnswers() {
+            // Limpar todas as seleções e estilos
+            document.querySelectorAll('.alternative-button').forEach(button => {
+                button.classList.remove('selected');
+                button.classList.remove('correct');
+                button.classList.remove('incorrect');
+            });
+            
+            // Ocultar todos os feedbacks
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+            });
+            
+            // Ocultar resultados
+            document.getElementById('quiz-results').style.display = 'none';
+        }
+
+        function showResults() {
+            const results = checkAnswers();
+            const scoreElement = document.getElementById('score');
+            const progressElement = document.getElementById('progress');
+            const resultMessage = document.getElementById('result-message');
+            const resultsContainer = document.getElementById('quiz-results');
+            
+            const percentage = (results.correct / 15) * 100;
+            
+            scoreElement.textContent = `${results.correct}/15`;
+            progressElement.style.width = `${percentage}%`;
+            
+            if (percentage >= 80) {
+                resultMessage.textContent = '🎉 Excelente! Você demonstrou um ótimo entendimento do texto!';
+            } else if (percentage >= 60) {
+                resultMessage.textContent = '👍 Bom trabalho! Você compreendeu a maior parte do conteúdo.';
+            } else if (percentage >= 40) {
+                resultMessage.textContent = '💡 Você acertou algumas questões. Tente revisar o texto e tentar novamente.';
+            } else {
+                resultMessage.textContent = '📚 Você precisa estudar mais o texto. Tente ler com mais atenção e refazer o quiz.';
+            }
+            
+            resultsContainer.style.display = 'block';
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            resetAnswers();
+        }
+    </script>
+</body>
+</html>
